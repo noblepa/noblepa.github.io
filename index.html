@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Noble P. Abraham — Physics teaching resources and tools</title>
+<meta name="description" content="Course notes and web tools by Dr. Noble P. Abraham, Mar Thoma College, Tiruvalla.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbfbfc;
+    --ink: #14161a;
+    --muted: #5d6470;
+    --line: #e3e5e9;
+    --accent: #2b45e6;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101216;
+      --ink: #eceef2;
+      --muted: #9aa1ad;
+      --line: #252932;
+      --accent: #8c9cff;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 1.5rem; }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 0.25em; }
+  a:hover { text-decoration-color: var(--accent); color: var(--accent); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  header.top { display: flex; justify-content: space-between; align-items: center; padding: 1.75rem 0; }
+  header.top .mark { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; text-decoration: none; }
+  header.top nav { display: flex; gap: 1.5rem; font-size: 0.95rem; color: var(--muted); }
+  header.top nav a { text-decoration: none; }
+
+  .hero { padding: 7rem 0 6rem; }
+  .hero h1 {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.6rem, 8vw, 5.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin: 0 0 1.75rem;
+    max-width: 14ch;
+  }
+  .hero p { max-width: 52ch; color: var(--muted); font-size: 1.2rem; margin: 0 0 2rem; }
+  .hero .cta {
+    display: inline-block;
+    padding: 0.7rem 1.25rem;
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .hero .cta:hover { background: var(--accent); color: #fff; }
+
+  section { padding: 4rem 0; border-top: 1px solid var(--line); }
+  .grid { display: grid; grid-template-columns: 11rem 1fr; gap: 2rem; }
+  h2 { font-family: "Bricolage Grotesque", sans-serif; font-size: 1.05rem; font-weight: 500; color: var(--muted); margin: 0; }
+
+  .work { list-style: none; margin: 0; padding: 0; }
+  .work li { padding: 1.4rem 0; border-bottom: 1px solid var(--line); }
+  .work li:first-child { padding-top: 0; }
+  .work li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .work .row { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+  .work h3 { font-family: "Bricolage Grotesque", sans-serif; font-size: 1.35rem; font-weight: 500; margin: 0; letter-spacing: -0.01em; }
+  .work .year { color: var(--muted); font-size: 0.95rem; white-space: nowrap; }
+  .work p { margin: 0.4rem 0 0; color: var(--muted); max-width: 56ch; }
+
+  .about p { margin: 0 0 1.1rem; max-width: 60ch; }
+  .skills { margin: 1.5rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skills li { border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem 0.85rem; font-size: 0.92rem; color: var(--muted); }
+
+  .contact a.mail { font-family: "Bricolage Grotesque", sans-serif; font-size: clamp(1.4rem, 4vw, 2.1rem); font-weight: 500; letter-spacing: -0.02em; }
+  .contact ul { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; gap: 1.5rem; flex-wrap: wrap; color: var(--muted); }
+
+  footer { padding: 2.5rem 0 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+
+  @media (max-width: 640px) {
+    .hero { padding: 4rem 0 3.5rem; }
+    .grid { grid-template-columns: 1fr; gap: 1.25rem; }
+    header.top nav { gap: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="#top">Noble P. Abraham</a>
+    <nav aria-label="Primary">
+      <a href="#notes">Course notes</a>
+      <a href="#tools">Tools</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <h1>Noble P. Abraham</h1>
+      <p>I teach physics at Mar Thoma College, Tiruvalla. I write course notes and build small web tools for students and teachers at Mahatma Gandhi University.</p>
+      <a class="cta" href="#notes">Browse course notes</a>
+    </div>
+
+    <section id="notes" class="grid">
+      <h2>Course notes</h2>
+      <ul class="work">
+        <li>
+          <div class="row"><h3><a href="https://noblepa.github.io/ClimatePhysics">Climate Physics</a></h3><span class="year">MG1MDCPHY101</span></div>
+          <p>Syllabus, lecture notes, exam points, an e-book and a ten-experiment lab manual for the Semester 1 multidisciplinary course.</p>
+        </li>
+        <li>
+          <div class="row"><h3><a href="https://noblepa.github.io/Observational-Astronomy-Notes/">Observational Astronomy</a></h3><span class="year">Study guide</span></div>
+          <p>An expandable MCQ study guide, from astronomical distances and telescopes to stars, galaxies and eclipses.</p>
+        </li>
+        <li>
+          <div class="row"><h3><a href="https://noblepa.github.io/ScientificWriting/">Scientific Writing in Physics</a></h3><span class="year">MG6SECPHY302</span></div>
+          <p>A teacher’s handbook and a sample student portfolio for the Semester VI skill enhancement course.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="tools" class="grid">
+      <h2>Tools</h2>
+      <ul class="work">
+        <li>
+          <div class="row"><h3><a href="https://physicsstudio.streamlit.app/">Physics Studio</a></h3><span class="year">Web app</span></div>
+          <p>An interactive physics app built with Streamlit.</p>
+        </li>
+        <li>
+          <div class="row"><h3><a href="https://noblepa.github.io/UGindex/">UG Index Mark Calculator</a></h3><span class="year">2026</span></div>
+          <p>Estimates the CAP admission index mark for MGU undergraduate programmes from Plus Two marks and bonuses.</p>
+        </li>
+        <li>
+          <div class="row"><h3><a href="https://noblepa.github.io/PGIndex/">PG Index Mark Calculator</a></h3><span class="year">Calculator</span></div>
+          <p>The matching index mark calculator for postgraduate admissions.</p>
+        </li>
+        <li>
+          <div class="row"><h3><a href="https://easycca.pythonanywhere.com/">Easy CCA Form Generator</a></h3><span class="year">For teachers</span></div>
+          <p>Upload a filled Excel template of assessment marks by course outcome and get the CCA forms generated.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="contact" class="grid contact">
+      <h2>Find me</h2>
+      <div>
+        <p style="margin:0 0 0.5rem">Dr. Noble P. Abraham<br>Mar Thoma College, Tiruvalla, Keralam</p>
+        <ul>
+          <li><a href="https://github.com/noblepa">GitHub</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Dr. Noble P. Abraham</footer>
+</div>
+</body>
+</html>
